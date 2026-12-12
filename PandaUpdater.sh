@@ -125,20 +125,18 @@ else
   fi
 
   if command -v "brew" >/dev/null; then
-
+    
     echo "--- update via Homebrew"
     brew update
-    brew upgrade
-    echo ""
-
-    echo "--- removing unneeded packages via Homebrew"
+    brew upgrade --yes
     brew autoremove
-    brew cleanup
+    brew cleanup --prune=all --dry-run
+    sleep 2
+    brew cleanup --prune=all
     echo ""
   fi
 
   cd "$cwd" || exit 1
-  echo "--- updating finished ---" | sudo tee -a "$log_file"
-  echo "" | sudo tee -a "$log_file"
+  echo "--- updating finished ---"
 
 fi
