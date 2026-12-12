@@ -74,6 +74,13 @@ else
 
     echo "--- update via yay" | sudo tee -a "$log_file"
     yay --sudoloop -Syya
+
+    # passing a file to this script, saves all names of AUR updates in there
+    if [ $# -gt 0 ]; then
+      yay -Sy >/dev/null
+      yay -Qu >> "$1"
+    fi
+
     yay --sudoloop -Qua | sudo tee -a "$log_file"
     yay --sudoloop --noconfirm -Syua --cleanafter
     echo "" | sudo tee -a "$log_file"
